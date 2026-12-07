@@ -1,237 +1,753 @@
 ---
-// src/pages/index.astro
 import Layout from "../layouts/Layout.astro";
-import { Image } from "astro:assets";
-import background from "@assets/background.png";
-import { Palette, Info, PartyPopper } from "lucide-astro";
+import {
+  Palette,
+  Info,
+  PartyPopper,
+  ChevronLeft,
+  ChevronRight,
+  CalendarDays,
+  Ticket,
+  Clock,
+} from "lucide-astro";
 import SpecialButton from "../components/SpecialButton.astro";
 ---
 
 <Layout title="Further South">
-  <section class="hero">
-    <h1>🌊<span class="title-text">Further South</span>🦊</h1>
-    <div class="hero-image" aria-hidden="true">
-      <Image src={background} alt="Further South Mascot" layout="full-width" />
-    </div>
+  <main class="home">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">HOLIDAY INN, PORTSMOUTH · 5–8 MARCH 2027</span>
+        <h1>Further South</h1>
+        <p class="hero-subtitle">Portsmouth's own furry convention</p>
+      </div>
 
-    <div class="info">
-      <p class="lede">
-        <b> Further South </b> is a small, cosy, up-and-coming furry convention;
-        celebrating the community, art, and talent within the fandom!
-      </p>
-      <p>
-        Hosted in the heart of Portsmouth, where historic docks meet rolling
-        waves and golden sunsets. Join us for our third year running and come
-        make it down further south!
-      </p>
-      <h2 class="dates">March 5th-8th 2027- Holiday Inn, Portsmouth</h2>
+      <!-- Image carousel -->
+      <div class="carousel" aria-label="Further South convention gallery">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="slide active">
+            <img
+              src="https://orca2.furtrack.com/gallery/19196/1751444-e0026f808edfe4e5043e3708daac6ca6.jpg"
+              alt="Joy and Neo on the main stage of Further South"
+            />
+          </div>
+          <div class="slide">
+            <img
+              src="https://orca2.furtrack.com/gallery/21003/1750982-3fbd5a3173bd47611f9d7dbcc0dcef29.jpg"
+              alt="The fursuit group photo from 2026"
+              loading="lazy"
+            />
+          </div>
+          <div class="slide">
+            <img
+              src="https://orca2.furtrack.com/gallery/21003/1751069-161a9248906154bc8136fe06b64608e7.jpg"
+              alt="Fursuiters walking around a ring of chairs, playing musical chairs"
+              loading="lazy"
+            />
+          </div>
+          <div class="slide">
+            <img
+              src="https://orca2.furtrack.com/gallery/19196/1751436-fb1ddcb52c18b6606ad5f302508e9786.jpg"
+              alt="A fursuiter in a rubber ring with their paws up"
+              loading="lazy"
+            />
+          </div>
+        </div>
 
-      <b>
-        Registration is open from the 1st of June. Make sure to Reg early for a
-        discounted ticket and to secure your hotel room discount!
-      </b>
+        <button
+          class="carousel-arrow prev"
+          id="prevSlide"
+          aria-label="Previous image"
+        >
+          <ChevronLeft />
+        </button>
+        <button
+          class="carousel-arrow next"
+          id="nextSlide"
+          aria-label="Next image"
+        >
+          <ChevronRight />
+        </button>
+
+        <div class="carousel-caption">
+          <span>MAKE YOURSELF AT HOME</span>
+          <strong>Four days. One community. Endless memories.</strong>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots" aria-label="Choose slide">
+          <button class="dot active" aria-label="Slide 1" aria-current="true"
+          ></button>
+          <button class="dot" aria-label="Slide 2"></button>
+          <button class="dot" aria-label="Slide 3"></button>
+          <button class="dot" aria-label="Slide 4"></button>
+        </div>
+      </div>
+
+      <div class="furtrack-link">
+        📸 Photos from the community on
+        <a
+          href="https://www.furtrack.com/index/event:further_south"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Furtrack
+        </a>
+      </div>
+
+      <!-- Main introduction -->
+      <div class="intro">
+        <div class="intro-copy">
+          <p>
+            <b>Further South</b> is a small, cosy, up-and-coming furry convention
+            celebrating the community, art and talent within the fandom!
+          </p>
+          <p>
+            Hosted in the heart of Portsmouth, where historic docks meet rolling
+            waves and golden sunsets. Join us for our third year running and
+            come make it down Further South!
+          </p>
+        </div>
+
+        <div class="event-card">
+          <div class="event-icon"><CalendarDays /></div>
+          <span>OUR NEXT CONVENTION</span>
+          <strong>5th–8th March 2027</strong>
+          <p>Holiday Inn, Portsmouth</p>
+          <a href="/about-us/">Find out more →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration deadline -->
+    <section class="deadline">
+      <div class="deadline-icon"><Clock /></div>
+      <div>
+        <span>IMPORTANT REGISTRATION DEADLINE</span>
+        <h2>Don't miss out!</h2>
+        <p>
+          Registration closes on <b>31st December 2026</b>. Make sure you get
+          your place before it's too late!
+        </p>
+      </div>
       <SpecialButton
         text={"Register Now"}
         href={"https://reg.furthersouth.uk"}
       />
+    </section>
 
-      <div class="highlights" aria-label="Convention highlights">
-        <a href="/activities/marketplace/" class="highlight-button">
-          <Palette class="icon" /> Dealers Den & Art Panels
+    <!-- Pricing -->
+    <section class="pricing">
+      <div class="section-heading">
+        <h2>Ticket Options</h2>
+        <span>Pick the pass that works for you.</span>
+      </div>
+
+      <div class="price-grid">
+        <article class="price-card">
+          <div class="price-icon"><Ticket /></div>
+          <h3>Day Pass</h3>
+          <div class="price">£25 <small>/ day</small></div>
+          <p>
+            Only joining us for a day? No problem! Grab one or more day passes
+            for the days you can join.
+          </p>
+        </article>
+
+        <article class="price-card featured">
+          <span class="popular">FULL CONVENTION</span>
+          <div class="price-icon"><PartyPopper /></div>
+          <h3>Full Registration</h3>
+          <div class="price">£75 <small>/ 4 days</small></div>
+          <p>
+            The complete Further South experience. Four days of community,
+            activities and fun.
+          </p>
+        </article>
+      </div>
+
+      <p class="pricing-note">
+        Ready to join us? Head over to registration to secure your place.
+      </p>
+      <SpecialButton
+        text={"Get Your Tickets"}
+        href={"https://reg.furthersouth.uk"}
+      />
+    </section>
+
+    <!-- Highlights -->
+    <section class="explore">
+      <div class="section-heading">
+        <span>THERE'S PLENTY TO DISCOVER</span>
+        <h2>Make the most of Further South.</h2>
+      </div>
+
+      <div class="highlights">
+        <a href="/activities/marketplace/" class="highlight-card">
+          <Palette />
+          <h3>Dealers Den & Art</h3>
+          <p>Discover artists, creators and unique furry merchandise.</p>
+          <span>Explore the marketplace →</span>
         </a>
-        <a href="/activities/panels/" class="highlight-button">
-          <PartyPopper class="icon" /> Events & Activities
+
+        <a href="/activities/panels/" class="highlight-card">
+          <PartyPopper />
+          <h3>Events & Activities</h3>
+          <p>Find your next favourite activity, panel or event.</p>
+          <span>See what's happening →</span>
         </a>
-        <a href="/about-us/" class="highlight-button">
-          <Info class="icon" /> About the Convention
+
+        <a href="/about-us/" class="highlight-card">
+          <Info />
+          <h3>About Further South</h3>
+          <p>Get to know the convention, our team and what we're about.</p>
+          <span>Meet Further South →</span>
         </a>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+      <h2>We'll see you down south!</h2>
+      <p>Four days of fun, friendship and furry festivities await.</p>
+      <SpecialButton
+        text={"Register for 2027"}
+        href={"https://reg.furthersouth.uk"}
+      />
+    </section>
+  </main>
 </Layout>
 
+<script>
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const dots = Array.from(document.querySelectorAll(".dot"));
+  const previous = document.querySelector("#prevSlide");
+  const next = document.querySelector("#nextSlide");
+
+  let current = 0;
+  let autoplay: ReturnType<typeof setInterval> | undefined;
+
+  function showSlide(index: number) {
+    current = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === current);
+    });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === current);
+      if (i === current) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function startAutoplay() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    autoplay = setInterval(() => showSlide(current + 1), 6000);
+  }
+
+  function restartAutoplay() {
+    if (autoplay) clearInterval(autoplay);
+    startAutoplay();
+  }
+
+  previous?.addEventListener("click", () => {
+    showSlide(current - 1);
+    restartAutoplay();
+  });
+
+  next?.addEventListener("click", () => {
+    showSlide(current + 1);
+    restartAutoplay();
+  });
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      showSlide(i);
+      restartAutoplay();
+    });
+  });
+
+  startAutoplay();
+</script>
+
 <style>
-  /* --- Page hero --- */
+  .home {
+    background: #f4fbff;
+    color: #17334b;
+    overflow: hidden;
+    font-family: "Quicksand", system-ui, sans-serif;
+  }
+
   .hero {
-    min-height: 100vh;
-    width: 100%;
-    background: linear-gradient(
-      to bottom,
-      #a7f3d0 0%,
-      #60a5fa 50%,
-      #1e3a8a 100%
-    );
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 2rem 1.25rem 3rem;
+    background: linear-gradient(180deg, #a7f3d0, #dff7ff 75%);
+    padding: 3rem 1.25rem 4rem;
   }
 
-  .hero-image {
-    width: 100%;
-    margin: 2rem 0 1rem;
-    max-width: 1400px;
+  .hero-content {
+    text-align: center;
+    margin: 0 auto 2rem;
   }
 
-  .hero-image img {
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
+  .eyebrow,
+  .section-heading > span {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #176b80;
   }
 
-  /* --- Title --- */
   h1 {
     font-family: "Pacifico", cursive;
-    font-size: clamp(1.5rem, 8vw, 5.5rem);
-    letter-spacing: clamp(2px, 0.8vw, 8px);
-    margin: 0 0 0.25rem 0;
-    text-align: center;
-    display: inline-block;
-
-    /* Allow clean wrapping */
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    white-space: normal;
-
-    /* Gradient text */
-    background: linear-gradient(90deg, var(--sea-500) 0%, var(--palm) 100%);
+    font-size: clamp(3rem, 9vw, 6rem);
+    line-height: 1.25;
+    margin: 0.4rem 0;
+    background: linear-gradient(90deg, #087e91, #174d8b);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
-    -webkit-text-fill-color: transparent;
-
-    /* Outline + subtle glow */
-    text-shadow:
-      0 0 3px rgba(0, 0, 0, 0.4),
-      0 2px 6px rgba(0, 0, 0, 0.3);
-
-    animation: bob 3.5s ease-in-out infinite;
+    filter: drop-shadow(0 3px 1px #ffffff90);
   }
 
-  .title-text {
-    -webkit-text-stroke: 0.5px white;
-  }
-
-  /* --- Info card --- */
-  .info {
-    width: 100%;
-    max-width: 1100px;
-    background: linear-gradient(
-      135deg,
-      var(--glass),
-      rgba(255, 255, 255, 0.55)
-    );
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    padding: clamp(1.5rem, 4vw, 3rem);
-    border-radius: var(--radius-lg);
-    border: 2px solid var(--glass-border);
-    text-align: center;
-    margin-top: 1rem;
-    box-shadow: var(--shadow);
-    color: var(--ink);
-    font-family:
-      "Quicksand",
-      system-ui,
-      -apple-system,
-      Segoe UI,
-      Roboto,
-      sans-serif;
-    line-height: 1.8;
-  }
-
-  .info .lede {
-    font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.3rem);
     font-weight: 600;
-    margin: 0.5rem auto 0.5rem;
-    max-width: 70ch;
+    margin: 0;
   }
 
-  .info p {
-    margin: 0.5rem auto 0;
-    max-width: 78ch;
+  /* Carousel */
+  .carousel {
+    position: relative;
+    max-width: 1400px;
+    height: clamp(360px, 48vw, 590px);
+    margin: 0 auto;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px #16415c30;
+    background: #16415c;
   }
 
-  .info .dates {
-    font-family: "Pacifico", cursive;
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    color: var(--sun);
-    margin: 1rem 0 0.25rem;
-    text-shadow: 0 0 1px black;
-    font-weight: bold;
+  .carousel-track,
+  .slide {
+    position: absolute;
+    inset: 0;
   }
 
-  /* --- Highlights --- */
-  .highlights {
-    margin: 2rem auto 0; /* more spacing from the register button */
-    padding: 0;
+  .furtrack-link {
+    text-align: center;
+    margin: 1rem auto 0;
+    font-size: 0.9rem;
+    color: #547080;
+    font-weight: 600;
+  }
+
+  .furtrack-link a {
+    color: #087e91;
+    font-weight: 800;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .furtrack-link a:hover {
+    color: #15516b;
+    text-decoration: underline;
+  }
+
+  .slide {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  .slide.active {
+    opacity: 1;
+  }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .carousel::after {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(transparent, #071d35c9);
+    pointer-events: none;
+  }
+
+  .carousel-arrow {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
     display: grid;
-    gap: 0.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    max-width: 800px;
+    place-items: center;
+    background: #ffffffd9;
+    color: #16415c;
+    cursor: pointer;
   }
 
-  .highlight-button {
+  .carousel-arrow svg {
+    width: 24px;
+  }
+
+  .prev {
+    left: 18px;
+  }
+  .next {
+    right: 18px;
+  }
+
+  .carousel-caption {
+    position: absolute;
+    z-index: 2;
+    bottom: 3.5rem;
+    left: 5%;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .carousel-caption span {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    font-weight: 800;
+  }
+
+  .carousel-caption strong {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+  }
+
+  .carousel-dots {
+    position: absolute;
+    z-index: 3;
+    bottom: 1.5rem;
+    right: 2rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff80;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .dot.active {
+    background: white;
+    transform: scale(1.3);
+  }
+
+  /* Intro */
+  .intro {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .intro-copy p {
+    font-size: 1.3rem;
+    line-height: 1.9;
+  }
+
+  .event-card {
+    padding: 2rem;
+    border-radius: 22px;
+    background: #ffffffb8;
+    border: 1px solid #ffffff;
+    box-shadow: 0 8px 25px #16415c12;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .event-icon,
+  .price-icon {
+    color: #16849a;
+  }
+
+  .event-icon svg,
+  .price-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .event-card > span {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .event-card strong {
+    font-size: 1.5rem;
+    color: #15516b;
+  }
+
+  .event-card p {
+    margin: 0;
+  }
+  .event-card a {
+    color: #087e91;
+    font-weight: 800;
+    text-decoration: none;
+    margin-top: 0.5rem;
+  }
+
+  /* Deadline */
+  .deadline {
+    background: #164b70;
+    color: white;
+    padding: 1rem max(1.5rem, calc((100% - 1100px) / 2));
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    text-decoration: none;
-    font-weight: 600;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .deadline-icon svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  .deadline > div:nth-child(2) {
+    flex: 1;
+    min-width: 230px;
+  }
+
+  .deadline span {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: #9cebd9;
+  }
+
+  .deadline h2 {
+    margin: 0.25rem 0;
+    font-size: 1.8rem;
+  }
+
+  .deadline p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* Pricing */
+  .pricing,
+  .explore {
+    padding: 2rem 1.25rem;
+    text-align: center;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .price-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .section-heading h2 {
+    color: #15516b;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin: 0.5rem 0;
+  }
+
+  .section-heading p {
+    color: #547080;
+  }
+
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 850px;
+    margin: 3rem auto 1.5rem;
+  }
+
+  .price-card {
+    background: white;
+    padding: 2.5rem 2rem;
+    border-radius: 24px;
+    border: 1px solid #dcecf2;
+    box-shadow: 0 8px 25px #16415c12;
+    position: relative;
+  }
+
+  .price-card.featured {
+    border: 2px solid #35bba5;
+    background: linear-gradient(145deg, #effffb, white);
+  }
+
+  .popular {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: #168e7d;
+    color: white;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    font-weight: 800;
+    padding: 0.4rem 1rem;
+    border-radius: 30px;
+  }
+
+  .price-card h3 {
+    font-size: 1.4rem;
+    margin: 1rem 0 0.5rem;
+  }
+
+  .price {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #087e91;
+  }
+
+  .price small {
     font-size: 0.95rem;
-    color: var(--ink);
-    background: rgba(255, 255, 255, 0.5);
-    border: 1px solid var(--glass-border);
-    padding: 0.5rem 0.75rem;
-    border-radius: 999px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    color: #547080;
+    font-weight: 600;
+  }
+
+  .price-card p {
+    line-height: 1.7;
+    color: #547080;
+    max-width: 35ch;
+    margin: 1rem auto 0;
+  }
+
+  .pricing-note {
+    font-weight: 600;
+    margin: 2rem 0 1rem;
+  }
+
+  /* Highlights */
+  .explore {
+    max-width: 1400px;
+    padding-top: 2rem;
+  }
+
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .highlight-card {
+    padding: 2rem;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid #dcecf2;
+    box-shadow: 0 6px 20px #16415c0d;
+    text-align: left;
+    text-decoration: none;
+    color: #17334b;
     transition:
-      transform 0.15s ease,
-      background 0.15s ease;
-    min-width: 15rem;
-    width: fit-content;
-    margin: 0.25rem auto;
+      transform 0.2s,
+      box-shadow 0.2s;
   }
 
-  .highlight-button:hover {
-    transform: translateY(-1px);
-    background: rgba(255, 255, 255, 0.7);
+  .highlight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px #16415c1c;
   }
 
-  .highlight-button:active {
-    transform: translateY(1px);
+  .highlight-card > svg {
+    width: 32px;
+    height: 32px;
+    color: #16849a;
   }
 
-  .highlight-button .icon {
-    width: 18px;
-    height: 18px;
-    color: var(--sea-500);
+  .highlight-card h3 {
+    font-size: 1.25rem;
+    color: #15516b;
   }
 
-  /* --- Motion --- */
-  @keyframes bob {
-    0%,
-    100% {
-      transform: translateY(0) rotate(-1deg);
+  .highlight-card p {
+    color: #547080;
+    line-height: 1.7;
+  }
+
+  .highlight-card span {
+    color: #087e91;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+
+  /* Final CTA */
+  .final-cta {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    background: linear-gradient(120deg, #a7f3d0, #60a5fa);
+  }
+
+  .final-cta h2 {
+    font-family: "Pacifico", cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #15516b;
+    margin: 0;
+  }
+
+  .final-cta p {
+    font-size: 1.1rem;
+    margin: 1rem 0 2rem;
+  }
+
+  @media (max-width: 750px) {
+    .intro {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
     }
-    50% {
-      transform: translateY(-4px) rotate(1deg);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    h1 {
-      animation: none;
-    }
-    .register {
-      transition: none;
-    }
-  }
 
-  /* --- Small tweaks for very narrow screens --- */
-  @media (max-width: 900px) {
+    .price-grid,
     .highlights {
       grid-template-columns: 1fr;
+    }
+
+    .deadline {
+      align-items: flex-start;
+    }
+
+    .carousel-caption {
+      bottom: 3.5rem;
+      left: 1.5rem;
+    }
+
+    .carousel-caption span {
+      font-size: 0.65rem;
+    }
+    .carousel-dots {
+      right: 1.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
     }
   }
 </style>
