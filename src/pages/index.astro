@@ -13,7 +13,7 @@ import {
 import SpecialButton from "../components/SpecialButton.astro";
 ---
 
-<Layout title="Further South">
+<Layout title="Home">
   <main class="home">
     <!-- Hero -->
     <section class="hero">
@@ -129,6 +129,10 @@ import SpecialButton from "../components/SpecialButton.astro";
           Registration closes on <b>31st December 2026</b>. Make sure you get
           your place before it's too late!
         </p>
+        <p class="registration-note">
+          Please note: Further South is an 18+ event. You must be aged 18 or
+          over to register.
+        </p>
       </div>
       <SpecialButton
         text={"Register Now"}
@@ -173,6 +177,7 @@ import SpecialButton from "../components/SpecialButton.astro";
         text={"Get Your Tickets"}
         href={"https://reg.furthersouth.uk"}
       />
+      <p class="registration-age-note">You must be 18 or over to register.</p>
     </section>
 
     <!-- Highlights -->
@@ -214,6 +219,7 @@ import SpecialButton from "../components/SpecialButton.astro";
         text={"Register for 2027"}
         href={"https://reg.furthersouth.uk"}
       />
+      <p class="registration-age-note">You must be 18 or over to register.</p>
     </section>
   </main>
 </Layout>
@@ -275,6 +281,21 @@ import SpecialButton from "../components/SpecialButton.astro";
 </script>
 
 <style>
+  .registration-note {
+    margin-top: 0.5rem !important;
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin-left: auto;
+  }
+
+  .registration-age-note {
+    margin: 0.75rem 0 0;
+    font-size: 0.85rem;
+    color: #547080;
+    font-weight: 600;
+    text-align: center;
+  }
+
   .home {
     background: #f4fbff;
     color: #17334b;
