@@ -1,3 +1,36 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.hotel-code {
+  background: #e5f5f3;
+  border: 2px solid #168e7d;
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin: 2rem auto;
+  max-width: 420px;
+  box-shadow: 0 8px 25px #16415c12;
+  text-align: center;
+}
+
+.hotel-code span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #547080;
+}
+
+.hotel-code strong {
+  display: block;
+  font-size: 3.5rem;
+  letter-spacing: 6px;
+  color: #087e91;
+  margin: 0.5rem 0;
+}
+
+.hotel-code p {
+  margin: 0;
+  font-weight: 700;
+  color: #15516b;
+}
