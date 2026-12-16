@@ -9,18 +9,23 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.4",
-    "astro": "^5.13.2",
-    "lucide-astro": "^0.541.0"
+    "@astrojs/mdx": "^8.2.0",
+    "@lucide/astro": "^1.93.0",
+    "astro": "^7.5.2"
   },
   "devDependencies": {
-    "@astrojs/tailwind": "^6.0.2",
-    "@tailwindcss/typography": "^0.5.16",
-    "autoprefixer": "^10.4.21",
-    "postcss": "^8.5.6",
+    "@tailwindcss/vite": "^4.3.5",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^4.3.5"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "overrides": {
+    "svgo": {
+      "css-what@7": "^8.1.0"
+    }
   }
 }

@@ -32,6 +32,8 @@
 
 ## Commands
 
+Use Node.js 22.23.4 or newer. Run `npm ci` to install the versions in the lockfile.
+
 All commands are run from the root of the project, from a terminal:
 
 | Command                   | Action                                           |
@@ -42,3 +44,10 @@ All commands are run from the root of the project, from a terminal:
 | `npm run preview`         | Preview build locally, before deploying          |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## Dependency override
+
+Astro pulls in SVGO, which requests `css-what` 7 both directly and through
+`css-select`. The override in `package.json` selects the patched 8.1 release.
+When SVGO supports that version, remove the override and rerun `npm audit`
+and `npm run build`.
