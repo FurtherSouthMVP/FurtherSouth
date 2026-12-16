@@ -45,9 +45,9 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## Dependency override
+## Dependency overrides
 
-Astro pulls in SVGO, which requests `css-what` 7 both directly and through
-`css-select`. The override in `package.json` selects the patched 8.1 release.
-When SVGO supports that version, remove the override and rerun `npm audit`
-and `npm run build`.
+SVGO 4 and its dependency `css-select` 6 both request `css-what` 7. We override
+each parent separately so npm 10 also resolves the patched version during
+`npm ci`. Remove the overrides when both packages support `css-what` 8.1 or
+newer, then rerun `npm audit` and `npm run build`.
