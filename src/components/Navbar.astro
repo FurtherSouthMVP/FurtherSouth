@@ -26,7 +26,9 @@ import { Menu } from "lucide-astro";
   </div>
   <!-- right cluster -->
   <div class="hidden items-center gap-4 md:flex">
-    {site.nav.map((it) => <NavMenu label={it.label} folder={it.folder} />)}
+    {site.nav.map((it) => (
+      <NavMenu label={it.label} folder={it.folder} />
+    ))}
   </div>
   <button
     id="mobile-menu-button"
@@ -42,7 +44,9 @@ import { Menu } from "lucide-astro";
   id="mobile-menu"
   class="hidden flex-col gap-2 border-t border-soft px-4 pb-4 md:hidden"
 >
-  {site.nav.map((it) => <NavMenu mobile label={it.label} folder={it.folder} />)}
+  {site.nav.map((it) => (
+    <NavMenu mobile label={it.label} folder={it.folder} />
+  ))}
 </div>
 <script is:inline>
   document

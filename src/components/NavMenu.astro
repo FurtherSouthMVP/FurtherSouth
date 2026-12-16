@@ -35,91 +35,89 @@ const items: Item[] = pages
 const listId = `mobile-${folder}`;
 ---
 
-{
-  mobile ? (
-    <nav aria-label={label} class="w-full">
-      {items.length > 0 ? (
-        <>
-          <div class="flex items-center gap-2">
-            {indexHref ? (
-              <a
-                href={indexHref}
-                class="flex flex-1 items-center rounded-md px-3 py-2 font-semibold text-inherit no-underline hover:bg-soft"
-              >
-                {label}
-              </a>
-            ) : (
-              <span class="flex flex-1 items-center rounded-md px-3 py-2 font-semibold">
-                {label}
-              </span>
-            )}
-            <button
-              class="p-2"
-              type="button"
-              aria-expanded="false"
-              aria-controls={listId}
-              data-nav-toggle
-              aria-label={`Toggle ${label} menu`}
+{mobile ? (
+  <nav aria-label={label} class="w-full">
+    {items.length > 0 ? (
+      <>
+        <div class="flex items-center gap-2">
+          {indexHref ? (
+            <a
+              href={indexHref}
+              class="flex flex-1 items-center rounded-md px-3 py-2 font-semibold text-inherit no-underline hover:bg-soft"
             >
-              <ChevronDown class="h-5 w-5" />
-            </button>
-          </div>
-          <ul id={listId} class="ml-4 hidden flex-col">
-            {items.map((it) => (
-              <li class="list-none">
-                <a
-                  class="block rounded-md px-3 py-2 text-inherit no-underline hover:bg-soft"
-                  href={it.url}
-                >
-                  {it.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : indexHref ? (
+              {label}
+            </a>
+          ) : (
+            <span class="flex flex-1 items-center rounded-md px-3 py-2 font-semibold">
+              {label}
+            </span>
+          )}
+          <button
+            class="p-2"
+            type="button"
+            aria-expanded="false"
+            aria-controls={listId}
+            data-nav-toggle
+            aria-label={`Toggle ${label} menu`}
+          >
+            <ChevronDown class="h-5 w-5" />
+          </button>
+        </div>
+        <ul id={listId} class="ml-4 hidden flex-col">
+          {items.map((it) => (
+            <li class="list-none">
+              <a
+                class="block rounded-md px-3 py-2 text-inherit no-underline hover:bg-soft"
+                href={it.url}
+              >
+                {it.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : indexHref ? (
+      <a
+        href={indexHref}
+        class="block py-2 font-semibold text-inherit no-underline hover:bg-soft"
+      >
+        {label}
+      </a>
+    ) : (
+      <span class="block py-2 font-semibold">{label}</span>
+    )}
+  </nav>
+) : (
+  <nav class="relative" aria-label={label}>
+    <div class="group relative inline-flex items-center gap-1">
+      {indexHref ? (
         <a
           href={indexHref}
-          class="block py-2 font-semibold text-inherit no-underline hover:bg-soft"
+          class="rounded-md px-3 py-2 font-semibold text-inherit no-underline hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
         >
           {label}
         </a>
       ) : (
-        <span class="block py-2 font-semibold">{label}</span>
+        <span class="rounded-md px-3 py-2 font-semibold">{label}</span>
       )}
-    </nav>
-  ) : (
-    <nav class="relative" aria-label={label}>
-      <div class="group relative inline-flex items-center gap-1">
-        {indexHref ? (
-          <a
-            href={indexHref}
-            class="rounded-md px-3 py-2 font-semibold text-inherit no-underline hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
-          >
-            {label}
-          </a>
-        ) : (
-          <span class="rounded-md px-3 py-2 font-semibold">{label}</span>
-        )}
 
-        {items.length > 0 && (
-          <ul
-            id={`menu-${folder}`}
-            class="absolute right-0 top-full z-20 hidden min-w-[14rem] rounded-xl border border-soft bg-white p-2 shadow-lg group-focus-within:block group-hover:block"
-          >
-            {items.map((it) => (
-              <li class="list-none">
-                <a
-                  class="block rounded-md px-3 py-2 text-inherit no-underline outline-none hover:bg-soft focus:bg-soft"
-                  href={it.url}
-                >
-                  {it.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </nav>
-  )
-}
+      {items.length > 0 && (
+        <ul
+          id={`menu-${folder}`}
+          class="absolute right-0 top-full z-20 hidden min-w-[14rem] rounded-xl border border-soft bg-white p-2 shadow-lg group-focus-within:block group-hover:block"
+        >
+          {items.map((it) => (
+            <li class="list-none">
+              <a
+                class="block rounded-md px-3 py-2 text-inherit no-underline outline-none hover:bg-soft focus:bg-soft"
+                href={it.url}
+              >
+                {it.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </nav>
+)}
