@@ -3,7 +3,9 @@ title: "Registration Details"
 sortIndex: 0
 ---
 
+import { site } from "../../data/site";
 import RegisterButton from "../../components/RegisterButton.astro";
+import HotelCode from "../../components/HotelCode.astro";
 
 ## Ticket Options
 
@@ -37,18 +39,13 @@ Booking your room is easy! Follow these three steps to make sure you receive you
 
 **1. Visit the Holiday Inn booking page**
 
-[Click here to book your room at the Holiday Inn Southsea](https://www.ihg.com/redirect?path=rates&brandCode=HI&localeCode=en&regionCode=925&hotelCode=PMEHP&checkInDate=05&checkInMonthYear=022027&checkOutDate=08&checkOutMonthYear=022027&_PMID=99801505&GPC=FS1&cn=no&adjustMonth=false&showApp=true&monthIndex=00).
+<a href={site.hotel_code_url}>
+  Click here to book your room at the Holiday Inn Southsea
+</a>
 
 **2. Check your discount code**
 
-<div class="hotel-code">
-  <span>YOUR EXCLUSIVE FURTHER SOUTH DISCOUNT CODE</span>
-  <strong>FS1</strong>
-  <p>
-    Enter this code when booking your hotel room to receive your discounted
-    rate!
-  </p>
-</div>
+<HotelCode />
 
 The booking link should apply our special group rate. If prompted to enter a group or promotional code, use **FS1**.
 
@@ -56,13 +53,11 @@ The booking link should apply our special group rate. If prompted to enter a gro
 
 Choose your preferred room, check the discounted price and complete your reservation directly with the hotel.
 
-<escape>**Important:**</escape> Discounted bedroom rates are only available
+**Important:** Discounted bedroom rates are only available
 until **22nd January 2027**. Rooms are subject to availability, so we recommend
 booking early!
 
 **Please remember:** Your hotel reservation is separate from your convention registration. You must arrange both to attend and stay at the venue hotel.
-
-<br />
 
 So what are you waiting for? Click the big button below to register!
 
