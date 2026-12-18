@@ -11,6 +11,8 @@ import {
   Clock,
 } from "lucide-astro";
 import SpecialButton from "../components/SpecialButton.astro";
+import HotelCode from "src/components/HotelCode.astro";
+import { site } from "../data/site.ts";
 ---
 
 <Layout title="Home">
@@ -129,6 +131,11 @@ import SpecialButton from "../components/SpecialButton.astro";
           Registration closes on <b>31st December 2026</b>. Make sure you get
           your place before it's too late!
         </p>
+        <p class="deadline-hotel-note">
+          Staying overnight? Book your room at the Holiday Inn using discount
+          code <b>{site.hotel.discountCode}</b> to receive a special discount! Code
+          expires {site.hotel.discountExpiry}.
+        </p>
         <p class="registration-note">
           Please note: Further South is an 18+ event. You must be aged 18 or
           over to register.
@@ -178,6 +185,34 @@ import SpecialButton from "../components/SpecialButton.astro";
         href={"https://reg.furthersouth.uk"}
       />
       <p class="registration-age-note">You must be 18 or over to register.</p>
+      <!-- Hotel booking -->
+      <section class="hotel-booking">
+        <div class="hotel-booking-content">
+          <span class="hotel-eyebrow">MAKE A WEEKEND OF IT</span>
+          <h2>Stay with us at the Holiday Inn!</h2>
+          <p>
+            Make the most of Further South by staying right at the venue. Book
+            your room at the Holiday Inn Portsmouth and enjoy a special discount
+            exclusively for Further South attendees.
+          </p>
+
+          <HotelCode>{site.hotel.discountCode}</HotelCode>
+
+          <a
+            class="hotel-button"
+            href={site.hotel.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Book Your Hotel Room →
+          </a>
+
+          <small>
+            Hotel bookings are made separately from convention registration.
+            Code expires {site.hotel.discountExpiry}.
+          </small>
+        </div>
+      </section>
     </section>
 
     <!-- Highlights -->
@@ -623,7 +658,7 @@ import SpecialButton from "../components/SpecialButton.astro";
     left: 50%;
     transform: translateX(-50%);
     white-space: nowrap;
-    background: #168e7d;
+    background: #015c68;
     color: white;
     font-size: 0.7rem;
     letter-spacing: 1px;
@@ -696,7 +731,7 @@ import SpecialButton from "../components/SpecialButton.astro";
   .highlight-card > svg {
     width: 32px;
     height: 32px;
-    color: #16849a;
+    color: #015c68;
   }
 
   .highlight-card h3 {
@@ -770,5 +805,64 @@ import SpecialButton from "../components/SpecialButton.astro";
       scroll-behavior: auto !important;
       transition-duration: 0.01ms !important;
     }
+  }
+  /* Hotel booking reminder */
+  .deadline-hotel-note {
+    margin-top: 0.5rem !important;
+    font-size: 0.9rem;
+    color: #c5f5e8;
+  }
+
+  .hotel-booking {
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+
+  .hotel-booking-content {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+
+  .hotel-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #087e91;
+  }
+
+  .hotel-booking h2 {
+    color: #15516b;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 0.75rem 0;
+  }
+
+  .hotel-booking-content > p {
+    color: #36596c;
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  .hotel-button {
+    display: inline-block;
+    background: #164b70;
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 800;
+    text-decoration: none;
+    transition:
+      transform 0.2s,
+      background 0.2s;
+  }
+
+  .hotel-button:hover {
+    background: #087e91;
+    transform: translateY(-3px);
+  }
+
+  .hotel-booking small {
+    display: block;
+    margin-top: 1.25rem;
+    color: #547080;
   }
 </style>
