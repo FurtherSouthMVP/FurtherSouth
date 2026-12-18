@@ -133,8 +133,8 @@ import { site } from "../data/site.ts";
         </p>
         <p class="deadline-hotel-note">
           Staying overnight? Book your room at the Holiday Inn using discount
-          code <b>FS1</b> to receive a special discount! Code expires 22nd January
-          2027.
+          code <b>{site.hotel.discountCode}</b> to receive a special discount! Code
+          expires {site.hotel.discountExpiry}.
         </p>
         <p class="registration-note">
           Please note: Further South is an 18+ event. You must be aged 18 or
@@ -196,11 +196,11 @@ import { site } from "../data/site.ts";
             exclusively for Further South attendees.
           </p>
 
-          <HotelCode />
+          <HotelCode>{site.hotel.discountCode}</HotelCode>
 
           <a
             class="hotel-button"
-            href={site.hotel_code_url}
+            href={site.hotel.bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -209,7 +209,7 @@ import { site } from "../data/site.ts";
 
           <small>
             Hotel bookings are made separately from convention registration.
-            Code expires 22nd January 2027.
+            Code expires {site.hotel.discountExpiry}.
           </small>
         </div>
       </section>
