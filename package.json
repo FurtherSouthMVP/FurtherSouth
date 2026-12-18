@@ -10,7 +10,8 @@
     "format": "prettier -c .",
     "format:write": "prettier -w .",
     "check": "astro check",
-    "verify": "npm run format && npm run check"
+    "verify": "npm run format && npm run check",
+    "postinstall": "node .scripts/setup-hooks.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
