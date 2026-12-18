@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Content.astro
 title: Legal Notices
+description: "Read the Further South terms of sale, convention rules and privacy policy before registering for the event."
 sortIndex: 4
 ---
 

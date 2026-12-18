@@ -4,7 +4,8 @@ export const site = {
   name: "Further South",
   eyebrow: "Further South", // shown above the title; change or set to '' to hide
   date: "March 5th-8th",
-  description: "UK furry convention",
+  description:
+    "Join Further South, a furry convention in Portsmouth from 5–8 March 2027, for four days of art, panels, music and fursuiting.",
   logo: "/favicon.svg",
   hotel: {
     name: "Holiday Inn Portsmouth",

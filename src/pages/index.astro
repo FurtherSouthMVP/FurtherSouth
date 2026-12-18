@@ -16,7 +16,7 @@ import HotelCode from "../components/HotelCode.astro";
 import { site } from "../data/site.ts";
 ---
 
-<Layout title="Home">
+<Layout description={site.description}>
   <Fragment slot="head">
     <Font cssVariable="--font-pacifico" preload />
     <Font cssVariable="--font-quicksand" preload />
