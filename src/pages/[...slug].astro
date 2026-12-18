@@ -12,6 +12,6 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<ContentLayout title={post.data.title}>
+<ContentLayout title={post.data.title} description={post.data.description}>
   <Content />
 </ContentLayout>

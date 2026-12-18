@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Content.astro
 title: Wyvern Events
+description: "Learn about Wyvern Events Ltd, the company behind Further South, and get in touch about local furry events."
 sortIndex: 0
 ---
 
