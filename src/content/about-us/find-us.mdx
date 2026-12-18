@@ -4,6 +4,7 @@ description: "Follow Further South announcements, join our community chats and f
 sortIndex: 3
 ---
 
+import SocialLinks from "../../components/SocialLinks.astro";
 import SocialMediaButton from "../../components/SocialMediaButton.astro";
 import XLogo from "../../assets/x-logo.svg";
 import BskyLogo from "../../assets/bsky-logo.svg";
@@ -11,14 +12,7 @@ import TelegramLogo from "../../assets/telegram-logo.svg";
 import DiscordLogo from "../../assets/discord-logo.svg";
 import InstagramLogo from "../../assets/instagram-logo.svg";
 
-<div
-  style={{
-    display: "grid",
-    justifyItems: "center",
-    textAlign: "center",
-    gap: "1rem",
-  }}
->
+<SocialLinks>
   <SocialMediaButton
     href="https://discord.com/invite/jCmAnhBDXx"
     alt="Discord logo"
@@ -61,4 +55,4 @@ import InstagramLogo from "../../assets/instagram-logo.svg";
     src={InstagramLogo}
     text="Instagram"
   />
-</div>
+</SocialLinks>
