@@ -1,0 +1,215 @@
+---
+import { Picture } from "astro:assets";
+import { ChevronLeft, ChevronRight } from "@lucide/astro";
+import mascot from "@assets/background.png";
+import type { Photo } from "@assets/carousel";
+
+interface Props {
+  photos: Photo[];
+}
+
+const { photos } = Astro.props;
+const slides = photos.length
+  ? photos
+  : [
+      {
+        src: mascot,
+        alt: "Further South mascot giving a thumbs up against a blue sky",
+      },
+    ];
+const rotating = slides.length > 1;
+const control =
+  "grid min-h-10 min-w-0 cursor-pointer place-items-center rounded-xl hover:bg-white hover:text-sky-950 focus-visible:bg-white focus-visible:text-sky-950";
+---
+
+<section
+  class="gallery relative mx-auto h-[clamp(320px,48vw,590px)] max-w-350 overflow-hidden rounded-3xl bg-sky-950 text-white shadow-xl"
+  aria-label="Further South gallery"
+  aria-roledescription={rotating ? "carousel" : undefined}
+>
+  {rotating && (
+    <div
+      class="controls absolute bottom-4 left-1/2 z-10 flex w-max max-w-[96%] -translate-x-1/2 rounded-2xl bg-sky-950/90 p-1"
+      hidden
+    >
+      <button
+        type="button"
+        class:list={[control, "w-16 flex-none"]}
+        data-rotation
+      >
+        Play
+      </button>
+      <button
+        type="button"
+        class:list={[control, "w-8"]}
+        data-prev
+        aria-label="Previous image"
+      >
+        <ChevronLeft />
+      </button>
+      {slides.map((_, index) => (
+        <button
+          type="button"
+          class:list={[
+            control,
+            "w-8 aria-current:bg-white aria-current:text-sky-950",
+          ]}
+          data-slide={index}
+          aria-label={`Show image ${index + 1}`}
+          aria-current={index === 0 ? "true" : undefined}
+        >
+          {index + 1}
+        </button>
+      ))}
+      <button
+        type="button"
+        class:list={[control, "w-8"]}
+        data-next
+        aria-label="Next image"
+      >
+        <ChevronRight />
+      </button>
+    </div>
+  )}
+  <div class="slides isolate size-full" aria-live="off">
+    {slides.map((slide, index) => (
+      <figure
+        class="absolute inset-0 inert:invisible inert:z-10 inert:opacity-0 motion-safe:inert:transition-[opacity,visibility] motion-safe:inert:duration-350 motion-safe:inert:ease-linear"
+        hidden={index !== 0}
+      >
+        <Picture
+          class="size-full object-cover"
+          src={slide.src}
+          alt={slide.alt}
+          width={Math.min(1400, slide.src.width)}
+          widths={[480, 800, 1100, 1400, 2000]}
+          sizes="(min-width: 1440px) 1400px, calc(100vw - 2.5rem)"
+          formats={["avif"]}
+          fallbackFormat="webp"
+          priority={index === 0}
+        />
+        {"photographer" in slide && (
+          <figcaption class="absolute left-4 top-4 rounded-2xl bg-sky-950/90 px-3 py-1 text-sm *:underline">
+            <a
+              href={slide.source}
+              rel="noreferrer"
+              aria-label="View photo on Furtrack"
+            >
+              Photo
+            </a>
+            {" by "}
+            <a href={slide.photographer.profile} rel="noreferrer">
+              {slide.photographer.name}
+            </a>
+          </figcaption>
+        )}
+      </figure>
+    ))}
+  </div>
+  <div
+    class:list={[
+      "absolute inset-x-0 bottom-0 grid gap-2 bg-linear-to-t from-sky-950/95 via-sky-950/80 via-55% to-transparent px-[5%] pt-20",
+      rotating ? "pb-20" : "pb-6",
+    ]}
+  >
+    <span class="text-xs font-bold tracking-[3px]">MAKE YOURSELF AT HOME</span>
+    <strong class="text-[clamp(1.2rem,3vw,2rem)]">
+      Four days. One community. Endless memories.
+    </strong>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".gallery").forEach((gallery) => {
+    const controls = gallery.querySelector<HTMLElement>(".controls");
+    if (!controls) return;
+
+    const rotation =
+      controls.querySelector<HTMLButtonElement>("[data-rotation]")!;
+    const slides = gallery.querySelector<HTMLElement>(".slides")!;
+    const figures = slides.querySelectorAll("figure");
+    const images = slides.querySelectorAll("img");
+    const selectors = controls.querySelectorAll("button[data-slide]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let current = 0;
+    let requested = 0;
+    let timer: number | undefined;
+
+    // Hidden lazy images won't load until shown. Let each picture pick its own source.
+    function preloadSlides() {
+      images.forEach((image) => {
+        if (image.loading === "lazy") image.loading = "eager";
+      });
+    }
+
+    window.addEventListener(
+      "load",
+      () => {
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(preloadSlides, { timeout: 2000 });
+        } else {
+          preloadSlides();
+        }
+      },
+      { once: true },
+    );
+
+    async function show(index: number) {
+      const next = (index + figures.length) % figures.length;
+      requested = next;
+      if (next === current) return;
+
+      const image = images[next];
+      image.loading = "eager";
+      try {
+        await image.decode();
+      } catch {
+        // Keep the visible slide if the new image fails to load.
+        return;
+      }
+      if (next !== requested) return;
+
+      // Keep the outgoing slide rendered for the fade, but disable its links.
+      figures[current].inert = true;
+      selectors[current].removeAttribute("aria-current");
+      current = next;
+      figures[current].hidden = false;
+      figures[current].inert = false;
+      selectors[current].setAttribute("aria-current", "true");
+    }
+
+    function autoplay(play: boolean) {
+      if (!play && timer !== undefined) requested = current;
+      window.clearInterval(timer);
+      timer = play
+        ? window.setInterval(() => show(requested + 1), 6000)
+        : undefined;
+      rotation.textContent = play ? "Pause" : "Play";
+      slides.setAttribute("aria-live", play ? "off" : "polite");
+    }
+
+    controls.addEventListener("click", (event) => {
+      const button =
+        event.target instanceof Element && event.target.closest("button");
+      if (!button) return;
+      if (button === rotation) {
+        autoplay(timer === undefined);
+        return;
+      }
+      autoplay(false);
+      if (button.hasAttribute("data-prev")) show(requested - 1);
+      else if (button.hasAttribute("data-next")) show(requested + 1);
+      else show(Number(button.dataset.slide));
+    });
+    gallery.addEventListener("focusin", (event) => {
+      if (
+        event.target instanceof Element &&
+        event.target.matches(":focus-visible")
+      )
+        autoplay(false);
+    });
+    reducedMotion.addEventListener("change", () => autoplay(false));
+    controls.hidden = false;
+    autoplay(!reducedMotion.matches);
+  });
+</script>
