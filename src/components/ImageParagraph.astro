@@ -34,8 +34,7 @@ const direction = side === "right" ? "sm:flex-row-reverse" : "sm:flex-row";
       height={height}
       fit="contain"
       densities={[1, 1.5, 2]}
-      class="rounded-sm"
-      style={`width:${width}px;height:auto;`}
+      class="portrait rounded-sm"
     />
 
     {credit && <p class="mt-1 text-center text-xs text-gray-500">{credit}</p>}
@@ -45,3 +44,10 @@ const direction = side === "right" ? "sm:flex-row-reverse" : "sm:flex-row";
     <slot />
   </div>
 </div>
+
+<style>
+  .portrait {
+    max-width: 100%;
+    height: auto;
+  }
+</style>
