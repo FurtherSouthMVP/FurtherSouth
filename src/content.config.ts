@@ -6,6 +6,7 @@ const pages = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content" }),
   schema: z.object({
     title: z.string(),
+    description: z.string().trim().min(1),
     sortIndex: z.number(),
   }),
 });

@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Content.astro
 title: Join the Team
+description: "Find out how to volunteer at Further South, what the team needs help with and what to expect as a staff member."
 sortIndex: 0
 ---
 
