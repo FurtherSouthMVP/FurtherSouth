@@ -38,8 +38,19 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
     </main>
 
     <footer class="border-t border-soft px-4 py-4 text-muted">
-      <div class="mx-auto max-w-6xl">
-        © {new Date().getFullYear()} {site.name}
+      <div class="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2">
+        <span class="mr-auto">
+          © {new Date().getFullYear()} {site.name}
+        </span>
+        <a class="underline" href="/about-us/contact/">
+          Contact us
+        </a>
+        <a class="underline" href="/registration/venue/#accessibility">
+          Venue accessibility
+        </a>
+        <a class="underline" href="/about-us/legal/">
+          Legal notices
+        </a>
       </div>
     </footer>
   </body>
