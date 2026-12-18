@@ -16,13 +16,19 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
     <title>{pageTitle}</title>
   </head>
   <body class="m-0 flex min-h-full flex-col bg-bg-mid font-sans text-ink">
+    <a
+      href="#main"
+      class="sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:not-sr-only focus:rounded-md focus:bg-white focus:p-3 focus:text-ink focus:outline-2"
+    >
+      Skip to main content
+    </a>
     <header
       id="site-header"
-      class="sticky top-0 z-50 border-b border-soft bg-white/95 backdrop-blur-sm transition-all duration-300 ease-out hover:translate-y-0 hover:opacity-100"
+      class="sticky top-0 z-50 border-b border-soft bg-white/95 backdrop-blur-sm shadow-xs"
     >
       <Navbar />
     </header>
-    <main id="main" class="mx-auto w-full flex-1">
+    <main id="main" tabindex="-1" class="mx-auto w-full flex-1 scroll-mt-24">
       <slot />
     </main>
 
@@ -33,26 +39,6 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
     </footer>
   </body>
 </html>
-
-<script is:inline>
-  // Hide the navbar after a small scroll; show again on hover or when near top.
-  (function () {
-    const header = document.getElementById("site-header");
-    const HIDE_AFTER = 80; // px
-
-    function update() {
-      const shouldHide = window.scrollY > HIDE_AFTER;
-      header.classList.toggle("opacity-0", shouldHide);
-      header.classList.toggle("-translate-y-2", shouldHide);
-      header.classList.toggle("shadow-none", shouldHide);
-      header.classList.toggle("shadow-xs", !shouldHide);
-    }
-
-    // Run on load and on scroll
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-  })();
-</script>
 
 <style>
   /* --- Fonts (safe to @import in a page or move to a global CSS if you prefer) --- */
