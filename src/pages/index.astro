@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import {
   Palette,
@@ -16,6 +17,10 @@ import { site } from "../data/site.ts";
 ---
 
 <Layout title="Home">
+  <Fragment slot="head">
+    <Font cssVariable="--font-pacifico" preload />
+    <Font cssVariable="--font-quicksand" preload />
+  </Fragment>
   <div class="home">
     <!-- Hero -->
     <section class="hero">
@@ -354,7 +359,7 @@ import { site } from "../data/site.ts";
     background: #f4fbff;
     color: #17334b;
     overflow: hidden;
-    font-family: "Quicksand", system-ui, sans-serif;
+    font-family: var(--font-quicksand);
   }
 
   .hero {
@@ -370,13 +375,13 @@ import { site } from "../data/site.ts";
   .eyebrow,
   .section-heading > span {
     font-size: 0.8rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 3px;
     color: #176b80;
   }
 
   h1 {
-    font-family: "Pacifico", cursive;
+    font-family: var(--font-pacifico);
     font-size: clamp(3rem, 9vw, 6rem);
     line-height: 1.25;
     margin: 0.4rem 0;
@@ -421,7 +426,7 @@ import { site } from "../data/site.ts";
 
   .furtrack-link a {
     color: #087e91;
-    font-weight: 800;
+    font-weight: 700;
     text-decoration: none;
     transition: color 0.2s ease;
   }
@@ -495,7 +500,7 @@ import { site } from "../data/site.ts";
   .carousel-caption span {
     font-size: 0.75rem;
     letter-spacing: 3px;
-    font-weight: 800;
+    font-weight: 700;
   }
 
   .carousel-caption strong {
@@ -566,7 +571,7 @@ import { site } from "../data/site.ts";
 
   .event-card > span {
     font-size: 0.75rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 2px;
   }
 
@@ -580,7 +585,7 @@ import { site } from "../data/site.ts";
   }
   .event-card a {
     color: #087e91;
-    font-weight: 800;
+    font-weight: 700;
     text-decoration: none;
     margin-top: 0.5rem;
   }
@@ -609,7 +614,7 @@ import { site } from "../data/site.ts";
   .deadline span {
     font-size: 0.75rem;
     letter-spacing: 2px;
-    font-weight: 800;
+    font-weight: 700;
     color: #9cebd9;
   }
 
@@ -681,7 +686,7 @@ import { site } from "../data/site.ts";
     color: white;
     font-size: 0.7rem;
     letter-spacing: 1px;
-    font-weight: 800;
+    font-weight: 700;
     padding: 0.4rem 1rem;
     border-radius: 30px;
   }
@@ -693,7 +698,7 @@ import { site } from "../data/site.ts";
 
   .price {
     font-size: 3rem;
-    font-weight: 900;
+    font-weight: 700;
     color: #087e91;
   }
 
@@ -765,7 +770,7 @@ import { site } from "../data/site.ts";
 
   .highlight-card span {
     color: #087e91;
-    font-weight: 800;
+    font-weight: 700;
     font-size: 0.9rem;
   }
 
@@ -777,7 +782,7 @@ import { site } from "../data/site.ts";
   }
 
   .final-cta h2 {
-    font-family: "Pacifico", cursive;
+    font-family: var(--font-pacifico);
     font-size: clamp(2rem, 5vw, 3.5rem);
     color: #15516b;
     margin: 0;
@@ -844,7 +849,7 @@ import { site } from "../data/site.ts";
 
   .hotel-eyebrow {
     font-size: 0.8rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 3px;
     color: #087e91;
   }
@@ -867,7 +872,7 @@ import { site } from "../data/site.ts";
     color: white;
     padding: 1rem 2rem;
     border-radius: 50px;
-    font-weight: 800;
+    font-weight: 700;
     text-decoration: none;
     transition:
       transform 0.2s,

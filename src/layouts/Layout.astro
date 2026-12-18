@@ -20,6 +20,7 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
     <link rel="sitemap" href="/sitemap-index.xml" />
     <title>{pageTitle}</title>
     {noindex && <meta name="robots" content="noindex" />}
+    <slot name="head" />
   </head>
   <body class="m-0 flex min-h-full flex-col bg-bg-mid font-sans text-ink">
     <a
@@ -58,9 +59,6 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
 </html>
 
 <style>
-  /* --- Fonts (safe to @import in a page or move to a global CSS if you prefer) --- */
-  @import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap");
-
   /* --- Theme tokens (tweak these to match branding exactly) --- */
   :root {
     --sand: #f8e7c7;
