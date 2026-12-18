@@ -18,13 +18,16 @@ const {
   mobile?: boolean;
 };
 
-const pages = await getCollection("pages", (e) => e.id.startsWith(`${folder}`));
+const pages = await getCollection(
+  "pages",
+  (e) => e.id === folder || e.id.startsWith(`${folder}/`),
+);
 
 const indexEntry = pages.find((page) => page.id === folder);
 const indexHref = indexEntry ? `/${folder}/` : undefined;
 
 const items: Item[] = pages
-  //   .filter((page) => page.id !== folder)
+  .filter((page) => page.id !== folder)
   .map((page) => ({
     url: `/${page.id}/`,
     label: page.data.title,
@@ -53,17 +56,17 @@ const listId = `mobile-${folder}`;
             </span>
           )}
           <button
-            class="p-2"
+            class="group p-3"
             type="button"
             aria-expanded="false"
             aria-controls={listId}
             data-nav-toggle
             aria-label={`Toggle ${label} menu`}
           >
-            <ChevronDown class="h-5 w-5" />
+            <ChevronDown class="h-5 w-5 group-aria-expanded:rotate-180" />
           </button>
         </div>
-        <ul id={listId} class="ml-4 hidden flex-col">
+        <ul id={listId} class="ml-4" hidden>
           {items.map((it) => (
             <li class="list-none">
               <a
