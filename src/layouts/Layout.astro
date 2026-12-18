@@ -18,7 +18,7 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
   <body class="m-0 flex min-h-full flex-col bg-bg-mid font-sans text-ink">
     <header
       id="site-header"
-      class="sticky top-0 z-50 border-b border-soft bg-white/95 backdrop-blur transition-all duration-300 ease-out hover:translate-y-0 hover:opacity-100"
+      class="sticky top-0 z-50 border-b border-soft bg-white/95 backdrop-blur-sm transition-all duration-300 ease-out hover:translate-y-0 hover:opacity-100"
     >
       <Navbar />
     </header>
@@ -27,9 +27,8 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
     </main>
 
     <footer class="border-t border-soft px-4 py-4 text-muted">
-      <div class="mx-auto max-w-[72rem]">
-        © {new Date().getFullYear()}
-        {site.name}
+      <div class="mx-auto max-w-6xl">
+        © {new Date().getFullYear()} {site.name}
       </div>
     </footer>
   </body>
@@ -46,7 +45,7 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
       header.classList.toggle("opacity-0", shouldHide);
       header.classList.toggle("-translate-y-2", shouldHide);
       header.classList.toggle("shadow-none", shouldHide);
-      header.classList.toggle("shadow-sm", !shouldHide);
+      header.classList.toggle("shadow-xs", !shouldHide);
     }
 
     // Run on load and on scroll
