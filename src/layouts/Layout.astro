@@ -2,7 +2,11 @@
 import "../styles/global.css";
 import { site } from "../data/site";
 import Navbar from "../components/Navbar.astro";
-const { title } = Astro.props as { title?: string };
+interface Props {
+  title?: string;
+  noindex?: boolean;
+}
+const { title, noindex } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 ---
 
@@ -14,6 +18,7 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
+    {noindex && <meta name="robots" content="noindex" />}
   </head>
   <body class="m-0 flex min-h-full flex-col bg-bg-mid font-sans text-ink">
     <a
