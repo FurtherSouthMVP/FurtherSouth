@@ -6,7 +6,6 @@ export const site = {
   date: "March 5th-8th",
   description:
     "Join Further South, a furry convention in Portsmouth from 5–8 March 2027, for four days of art, panels, music and fursuiting.",
-  logo: "/favicon.svg",
   hotel: {
     name: "Holiday Inn Portsmouth",
     address: "Pembroke Road, Portsmouth, PO1 2TA",
