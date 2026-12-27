@@ -1,9 +1,10 @@
 ---
+import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 
 interface Props {
   class?: string;
-  src: string;
+  src: ImageMetadata;
   alt: string;
   width?: number;
   height?: number;
@@ -17,7 +18,7 @@ const {
   alt,
   side = "left",
   width = 150,
-  height = 150,
+  height,
   credit,
 } = Astro.props;
 
@@ -31,8 +32,9 @@ const direction = side === "right" ? "sm:flex-row-reverse" : "sm:flex-row";
       alt={alt}
       width={width}
       height={height}
+      fit="contain"
       densities={[1, 1.5, 2]}
-      class="not-prose rounded object-cover"
+      class="rounded-sm"
       style={`width:${width}px;height:auto;`}
     />
 

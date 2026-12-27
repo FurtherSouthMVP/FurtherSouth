@@ -85,7 +85,7 @@ We use personal information collected via our Sites for a variety of business 
 We use the information we collect or receive: 
 
 - **To facilitate account creation and logon process. We use the information you provided to facilitate account creation and logon process.**     
-- **To send administrative information to you. We *may* use your personal information to send you convention and registration information and/or information about changes to our terms, conditions, and policies.**  
+- **To send administrative information to you. We _may_ use your personal information to send you convention and registration information and/or information about changes to our terms, conditions, and policies.**  
 - **Fulfil and manage your orders. We may use your information to fulfil and manage your registration, payment, and refunds (where applicable) made through the Sites.**  
 - **To enforce our terms, conditions and policies.**
 - **To respond to legal requests and prevent harm. If we receive a legal request, we may need to inspect the data we hold to determine how to respond.**  

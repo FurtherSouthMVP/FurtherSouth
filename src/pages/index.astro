@@ -9,7 +9,7 @@ import {
   CalendarDays,
   Ticket,
   Clock,
-} from "lucide-astro";
+} from "@lucide/astro";
 import SpecialButton from "../components/SpecialButton.astro";
 import HotelCode from "src/components/HotelCode.astro";
 import { site } from "../data/site.ts";
@@ -78,7 +78,10 @@ import { site } from "../data/site.ts";
         </div>
 
         <div class="carousel-dots" id="carouselDots" aria-label="Choose slide">
-          <button class="dot active" aria-label="Slide 1" aria-current="true"
+          <button
+            class="dot active"
+            aria-label="Slide 1"
+            aria-current="true"
           ></button>
           <button class="dot" aria-label="Slide 2"></button>
           <button class="dot" aria-label="Slide 3"></button>
@@ -87,7 +90,7 @@ import { site } from "../data/site.ts";
       </div>
 
       <div class="furtrack-link">
-        📸 Photos from the community on
+        📸 Photos from the community on{" "}
         <a
           href="https://www.furtrack.com/index/event:further_south"
           target="_blank"
@@ -101,8 +104,9 @@ import { site } from "../data/site.ts";
       <div class="intro">
         <div class="intro-copy">
           <p>
-            <b>Further South</b> is a small, cosy, up-and-coming furry convention
-            celebrating the community, art and talent within the fandom!
+            <b>Further South</b> is a small, cosy, up-and-coming furry
+            convention celebrating the community, art and talent within the
+            fandom!
           </p>
           <p>
             Hosted in the heart of Portsmouth, where historic docks meet rolling
@@ -112,7 +116,9 @@ import { site } from "../data/site.ts";
         </div>
 
         <div class="event-card">
-          <div class="event-icon"><CalendarDays /></div>
+          <div class="event-icon">
+            <CalendarDays />
+          </div>
           <span>OUR NEXT CONVENTION</span>
           <strong>5th–8th March 2027</strong>
           <p>Holiday Inn, Portsmouth</p>
@@ -123,7 +129,9 @@ import { site } from "../data/site.ts";
 
     <!-- Registration deadline -->
     <section class="deadline">
-      <div class="deadline-icon"><Clock /></div>
+      <div class="deadline-icon">
+        <Clock />
+      </div>
       <div>
         <span>IMPORTANT REGISTRATION DEADLINE</span>
         <h2>Don't miss out!</h2>
@@ -133,8 +141,8 @@ import { site } from "../data/site.ts";
         </p>
         <p class="deadline-hotel-note">
           Staying overnight? Book your room at the Holiday Inn using discount
-          code <b>{site.hotel.discountCode}</b> to receive a special discount! Code
-          expires {site.hotel.discountExpiry}.
+          code <b>{site.hotel.discountCode}</b> to receive a special discount!
+          Code expires {site.hotel.discountExpiry}.
         </p>
         <p class="registration-note">
           Please note: Further South is an 18+ event. You must be aged 18 or
@@ -156,9 +164,13 @@ import { site } from "../data/site.ts";
 
       <div class="price-grid">
         <article class="price-card">
-          <div class="price-icon"><Ticket /></div>
+          <div class="price-icon">
+            <Ticket />
+          </div>
           <h3>Day Pass</h3>
-          <div class="price">£25 <small>/ day</small></div>
+          <div class="price">
+            £25 <small>/ day</small>
+          </div>
           <p>
             Only joining us for a day? No problem! Grab one or more day passes
             for the days you can join.
@@ -167,9 +179,13 @@ import { site } from "../data/site.ts";
 
         <article class="price-card featured">
           <span class="popular">FULL CONVENTION</span>
-          <div class="price-icon"><PartyPopper /></div>
+          <div class="price-icon">
+            <PartyPopper />
+          </div>
           <h3>Full Registration</h3>
-          <div class="price">£75 <small>/ 4 days</small></div>
+          <div class="price">
+            £75 <small>/ 4 days</small>
+          </div>
           <p>
             The complete Further South experience. Four days of community,
             activities and fun.
