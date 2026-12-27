@@ -1,5 +1,6 @@
 ---
 title: Contact us
+description: "Contact the Further South team with convention questions, including accessibility, tickets and hotel bookings."
 sortIndex: 5
 ---
 

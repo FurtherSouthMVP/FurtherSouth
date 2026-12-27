@@ -1,5 +1,6 @@
 ---
 title: "Activities Overview"
+description: "Explore the Further South programme, from panels and fursuiting to live music, the marketplace and the art show."
 sortIndex: -1
 ---
 

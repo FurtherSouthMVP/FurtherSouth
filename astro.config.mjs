@@ -1,10 +1,29 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import mdx from "@astrojs/mdx";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [mdx()],
+  site: "https://furthersouth.uk",
+  integrations: [mdx(), sitemap()],
+  fonts: [
+    {
+      provider: fontProviders.npm({ remote: false }),
+      name: "Pacifico",
+      cssVariable: "--font-pacifico",
+      weights: [400],
+      styles: ["normal"],
+      fallbacks: ["cursive"],
+    },
+    {
+      provider: fontProviders.npm({ remote: false }),
+      name: "Quicksand Variable",
+      cssVariable: "--font-quicksand",
+      weights: ["300 700"],
+      styles: ["normal"],
+    },
+  ],
   vite: { plugins: [tailwindcss()] },
 });

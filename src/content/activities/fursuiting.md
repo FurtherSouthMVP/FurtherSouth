@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Content.astro
 title: Fursuiting
+description: "Find out about the fursuit lounge, cooling facilities, group photo and guidance for fursuiting at Further South."
 sortIndex: 3
 ---
 
