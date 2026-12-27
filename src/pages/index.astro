@@ -16,11 +16,13 @@ import { site } from "../data/site.ts";
 ---
 
 <Layout title="Home">
-  <main class="home">
+  <div class="home">
     <!-- Hero -->
     <section class="hero">
       <div class="hero-content">
-        <span class="eyebrow">HOLIDAY INN, PORTSMOUTH · 5–8 MARCH 2027</span>
+        <span class="eyebrow">
+          {site.hotel.name.toUpperCase()} · 5–8 MARCH 2027
+        </span>
         <h1>Further South</h1>
         <p class="hero-subtitle">Portsmouth's own furry convention</p>
       </div>
@@ -121,7 +123,7 @@ import { site } from "../data/site.ts";
           </div>
           <span>OUR NEXT CONVENTION</span>
           <strong>5th–8th March 2027</strong>
-          <p>Holiday Inn, Portsmouth</p>
+          <p>{site.hotel.name}</p>
           <a href="/about-us/">Find out more →</a>
         </div>
       </div>
@@ -140,7 +142,7 @@ import { site } from "../data/site.ts";
           your place before it's too late!
         </p>
         <p class="deadline-hotel-note">
-          Staying overnight? Book your room at the Holiday Inn using discount
+          Staying overnight? Book your room at {site.hotel.name} using discount
           code <b>{site.hotel.discountCode}</b> to receive a special discount!
           Code expires {site.hotel.discountExpiry}.
         </p>
@@ -205,10 +207,10 @@ import { site } from "../data/site.ts";
       <section class="hotel-booking">
         <div class="hotel-booking-content">
           <span class="hotel-eyebrow">MAKE A WEEKEND OF IT</span>
-          <h2>Stay with us at the Holiday Inn!</h2>
+          <h2>Stay with us at {site.hotel.name}!</h2>
           <p>
             Make the most of Further South by staying right at the venue. Book
-            your room at the Holiday Inn Portsmouth and enjoy a special discount
+            your room at {site.hotel.name} and enjoy a special discount
             exclusively for Further South attendees.
           </p>
 
@@ -224,8 +226,9 @@ import { site } from "../data/site.ts";
           </a>
 
           <small>
-            Hotel bookings are made separately from convention registration.
-            Code expires {site.hotel.discountExpiry}.
+            Shared double and twin rooms are available. Book your room
+            separately from convention registration. Code expires{" "}
+            {site.hotel.discountExpiry}.
           </small>
         </div>
       </section>
@@ -272,7 +275,7 @@ import { site } from "../data/site.ts";
       />
       <p class="registration-age-note">You must be 18 or over to register.</p>
     </section>
-  </main>
+  </div>
 </Layout>
 
 <script>
