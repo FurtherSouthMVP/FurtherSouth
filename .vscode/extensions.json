@@ -1,4 +1,10 @@
 {
-  "recommendations": ["astro-build.astro-vscode"],
-  "unwantedRecommendations": []
+  "recommendations": [
+    "astro-build.astro-vscode",
+    "unifiedjs.vscode-mdx",
+    "typescriptteam.native-preview",
+    "bradlc.vscode-tailwindcss",
+    "esbenp.prettier-vscode",
+    "github.vscode-github-actions"
+  ]
 }
