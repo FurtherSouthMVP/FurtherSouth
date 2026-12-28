@@ -1,0 +1,107 @@
+---
+const tickets = [
+  {
+    name: "Day Ticket",
+    currentPrice: "£25",
+    newPrice: "£40",
+  },
+  {
+    name: "Weekend Ticket",
+    currentPrice: "£50",
+    newPrice: "£60",
+  },
+  {
+    name: "Full Ticket",
+    currentPrice: "£75",
+    newPrice: "£90",
+  },
+];
+---
+
+<div class="ticket-table-wrapper">
+  <table class="ticket-table">
+    <thead>
+      <tr>
+        <th>Ticket Type</th>
+        <th>Current Price</th>
+        <th>From 1st January</th>
+      </tr>
+    </thead>
+    <tbody>
+      {tickets.map((ticket) => (
+        <tr>
+          <td>{ticket.name}</td>
+          <td>{ticket.currentPrice}</td>
+          <td class="new-price">{ticket.newPrice}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .ticket-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 1.5rem 0 2rem;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+  }
+
+  .ticket-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    background: white;
+    color: #333;
+  }
+
+  .ticket-table th {
+    background: #26364a;
+    color: white;
+    padding: 16px 20px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .ticket-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .ticket-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .ticket-table tbody tr:nth-child(even) {
+    background: #f5f7fa;
+  }
+
+  .ticket-table tbody tr:hover {
+    background: #edf1f6;
+  }
+
+  .new-ticket {
+    display: inline-block;
+    background: #e7a83e;
+    color: #222;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 4px;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+
+  .new-price {
+    font-weight: 700;
+  }
+
+  @media (max-width: 600px) {
+    .ticket-table th,
+    .ticket-table td {
+      padding: 12px 10px;
+      font-size: 0.9rem;
+    }
+  }
+</style>
