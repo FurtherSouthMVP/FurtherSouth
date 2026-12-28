@@ -72,11 +72,6 @@ import { site } from "../data/site.ts";
           <ChevronRight />
         </button>
 
-        <div class="carousel-caption">
-          <span>MAKE YOURSELF AT HOME</span>
-          <strong>Four days. One community. Endless memories.</strong>
-        </div>
-
         <div class="carousel-dots" id="carouselDots" aria-label="Choose slide">
           <button
             class="dot active"
@@ -133,11 +128,15 @@ import { site } from "../data/site.ts";
         <Clock />
       </div>
       <div>
-        <span>IMPORTANT REGISTRATION DEADLINE</span>
-        <h2>Don't miss out!</h2>
+        <span>IMPORTANT REGISTRATION DETAILS</span>
         <p>
-          Registration closes on <b>31st December 2026</b>. Make sure you get
-          your place before it's too late!
+          Registration prices <b> change </b> on <b>1st January 2027</b>, and
+          the deadline for registration is now the <b> 31st January 2027</b>{" "}
+          head to{" "}
+          <a href="./registration" class="bold-underline">
+            Registration
+          </a>{" "}
+          to learn more.
         </p>
         <p class="deadline-hotel-note">
           Staying overnight? Book your room at the Holiday Inn using discount
@@ -159,7 +158,6 @@ import { site } from "../data/site.ts";
     <section class="pricing">
       <div class="section-heading">
         <h2>Ticket Options</h2>
-        <span>Pick the pass that works for you.</span>
       </div>
 
       <div class="price-grid">
@@ -194,7 +192,12 @@ import { site } from "../data/site.ts";
       </div>
 
       <p class="pricing-note">
-        Ready to join us? Head over to registration to secure your place.
+        Ticket prices will <b> change </b> on the 1st of January, and
+        registration ends on the 31st of January. Head to{" "}
+        <a href="./registration" class="bold-underline">
+          Registration
+        </a>{" "}
+        to learn more.
       </p>
       <SpecialButton
         text={"Get Your Tickets"}
@@ -332,6 +335,11 @@ import { site } from "../data/site.ts";
 </script>
 
 <style>
+  .bold-underline {
+    text-decoration: underline;
+    font-weight: bold;
+  }
+
   .registration-note {
     margin-top: 0.5rem !important;
     font-size: 0.9rem;
