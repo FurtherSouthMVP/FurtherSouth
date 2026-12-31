@@ -167,7 +167,7 @@ import { site } from "../data/site.ts";
           </div>
           <h3>Day Pass</h3>
           <div class="price">
-            £25 <small>/ day</small>
+            £30 <small>/ day</small>
           </div>
           <p>
             Only joining us for a day? No problem! Grab one or more day passes
@@ -182,10 +182,24 @@ import { site } from "../data/site.ts";
           </div>
           <h3>Full Registration</h3>
           <div class="price">
-            £75 <small>/ 4 days</small>
+            £80 <small>/ 4 days</small>
           </div>
           <p>
             The complete Further South experience. Four days of community,
+            activities and fun.
+          </p>
+        </article>
+
+        <article class="price-card">
+          <div class="price-icon">
+            <Ticket />
+          </div>
+          <h3>Weekend Ticket</h3>
+          <div class="price">
+            £55 <small>/ weekend</small>
+          </div>
+          <p>
+            Join us for the weekend and enjoy Further South's community,
             activities and fun.
           </p>
         </article>
@@ -660,7 +674,7 @@ import { site } from "../data/site.ts";
 
   .price-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
     max-width: 850px;
     margin: 3rem auto 1.5rem;
