@@ -1,0 +1,56 @@
+name: Scheduled merge for PR 70
+
+on:
+  schedule:
+    # Runs every five minutes on 1 January; the job is guarded to 2027 only.
+    - cron: '*/5 0-23 1 1 *'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  scheduled-merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge PR 70 at or after midnight UK time
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const now = new Date();
+            if (now.getUTCFullYear() !== 2027 || now.getUTCMonth() !== 0 || now.getUTCDate() !== 1) {
+              core.info('Outside the one-time 1 January 2027 schedule window.');
+              return;
+            }
+
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const pull_number = 70;
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number });
+
+            if (pr.merged) {
+              core.info('PR 70 is already merged.');
+              return;
+            }
+            if (pr.state !== 'open') {
+              core.info(`PR 70 is ${pr.state}; nothing to merge.`);
+              return;
+            }
+            if (pr.draft || pr.mergeable === false) {
+              core.info('PR 70 is a draft or currently not mergeable. Will retry on the next scheduled run.');
+              return;
+            }
+
+            try {
+              const result = await github.rest.pulls.merge({
+                owner,
+                repo,
+                pull_number,
+                merge_method: 'merge',
+                sha: pr.head.sha
+              });
+              core.info(`PR 70 merge result: ${result.data.message}`);
+            } catch (error) {
+              core.warning(`Merge attempt did not succeed; a later scheduled run will retry: ${error.message}`);
+              throw error;
+            }
