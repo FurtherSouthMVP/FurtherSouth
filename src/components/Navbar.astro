@@ -3,72 +3,125 @@ import { Image } from "astro:assets";
 import { site } from "../data/site";
 import NavMenu from "./NavMenu.astro";
 import logo from "@assets/logo.png";
-import { Menu } from "@lucide/astro";
+import { Menu, X } from "@lucide/astro";
 ---
 
-<nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
-  <!-- left cluster -->
-  <div class="flex items-center">
-    <a href="/" class="flex items-center text-inherit no-underline">
-      <Image
-        src={logo}
-        alt="The FurtherSouth logo"
-        width="50"
-        height="50"
-        densities={[1, 1.5, 2]}
-      />
-      <span class="ml-2 text-xl font-bold">{site.name}</span>
-    </a>
-    <div class="ml-8 flex flex-col text-xs leading-tight text-slate-700">
-      <span>{site.location}</span>
-      <span>{site.date}</span>
+<div class="navigation">
+  <nav class="mx-auto w-full flex max-w-6xl items-center justify-between px-4 py-2">
+    <!-- left cluster -->
+    <div class="flex items-center">
+      <a href="/" class="flex items-center text-inherit no-underline">
+        <Image
+          src={logo}
+          alt="The FurtherSouth logo"
+          width="50"
+          height="50"
+          densities={[1, 1.5, 2]}
+        />
+        <span class="ml-2 text-xl font-bold">{site.name}</span>
+      </a>
+      <div class="ml-3 flex sm:ml-8 flex-col text-xs leading-tight text-slate-700">
+        <span>{site.hotel.name}</span>
+        <span>{site.date}</span>
+      </div>
     </div>
-  </div>
-  <!-- right cluster -->
-  <div class="hidden items-center gap-4 md:flex">
+    <!-- right cluster -->
+    <div class="hidden items-center gap-4 md:flex">
+      {site.nav.map((it) => (
+        <NavMenu label={it.label} folder={it.folder} />
+      ))}
+    </div>
+    <button
+      id="mobile-menu-button"
+      type="button"
+      class="group p-3 md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open navigation menu"
+    >
+      <Menu aria-hidden="true" class="h-6 w-6 group-aria-expanded:hidden" />
+      <X aria-hidden="true" class="hidden h-6 w-6 group-aria-expanded:block" />
+    </button>
+  </nav>
+  <div
+    id="mobile-menu"
+    hidden
+    class="overflow-y-auto overscroll-contain border-t border-soft px-4 pb-4 md:hidden"
+  >
     {site.nav.map((it) => (
-      <NavMenu label={it.label} folder={it.folder} />
+      <NavMenu mobile label={it.label} folder={it.folder} />
     ))}
   </div>
-  <button
-    id="mobile-menu-button"
-    class="p-2 md:hidden"
-    aria-expanded="false"
-    aria-controls="mobile-menu"
-    aria-label="Open navigation menu"
-  >
-    <Menu class="h-6 w-6" />
-  </button>
-</nav>
-<div
-  id="mobile-menu"
-  class="hidden flex-col gap-2 border-t border-soft px-4 pb-4 md:hidden"
->
-  {site.nav.map((it) => (
-    <NavMenu mobile label={it.label} folder={it.folder} />
-  ))}
 </div>
-<script is:inline>
-  document
-    .getElementById("mobile-menu-button")
-    ?.addEventListener("click", function () {
-      const expanded = this.getAttribute("aria-expanded") === "true";
-      this.setAttribute("aria-expanded", String(!expanded));
-      this.setAttribute(
-        "aria-label",
-        expanded ? "Open navigation menu" : "Close navigation menu",
-      );
-      document
-        .getElementById("mobile-menu")
-        ?.classList.toggle("hidden", expanded);
-    });
-  document.querySelectorAll("button[data-nav-toggle]").forEach((btn) => {
-    const listId = btn.getAttribute("aria-controls");
-    const list = listId && document.getElementById(listId);
-    btn.addEventListener("click", () => {
-      const expanded = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!expanded));
-      list?.classList.toggle("hidden", expanded);
-    });
+<script>
+  const navigation = document.querySelector(".navigation")!;
+  const toggle = document.querySelector<HTMLButtonElement>(
+    "#mobile-menu-button",
+  )!;
+  const menu = document.getElementById("mobile-menu")!;
+  const sections =
+    menu.querySelectorAll<HTMLButtonElement>("[data-nav-toggle]");
+
+  function setSection(button: HTMLButtonElement, open: boolean) {
+    const panel = document.getElementById(
+      button.getAttribute("aria-controls")!,
+    )!;
+    panel.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+  }
+
+  function setMenu(open: boolean) {
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute(
+      "aria-label",
+      open ? "Close navigation menu" : "Open navigation menu",
+    );
+    if (!open) sections.forEach((button) => setSection(button, false));
+  }
+
+  toggle.addEventListener("click", () => setMenu(menu.hasAttribute("hidden")));
+  sections.forEach((button) => {
+    button.addEventListener("click", () =>
+      setSection(button, button.getAttribute("aria-expanded") !== "true"),
+    );
   });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || menu.hidden) return;
+    const section = document.activeElement?.closest("#mobile-menu nav");
+    const button = section?.querySelector<HTMLButtonElement>(
+      '[data-nav-toggle][aria-expanded="true"]',
+    );
+    if (button) {
+      setSection(button, false);
+      button.focus();
+    } else {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+
+  function closeOutside(event: Event) {
+    if (
+      !menu.hidden &&
+      event.target instanceof Node &&
+      !navigation.contains(event.target)
+    ) {
+      setMenu(false);
+    }
+  }
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("focusin", closeOutside);
+  window
+    .matchMedia("(min-width: 48rem)")
+    .addEventListener("change", () => setMenu(false));
 </script>
+
+<style>
+  .navigation {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    max-height: 100dvh;
+  }
+</style>

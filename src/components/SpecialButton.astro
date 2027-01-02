@@ -13,7 +13,6 @@ const { text, href } = Astro.props;
 
 <style>
   .register {
-    display: block;
     font-size: clamp(1.4rem, 3vw, 1.75rem); /* Bigger text */
     font-weight: 700;
     color: white;
@@ -31,7 +30,7 @@ const { text, href } = Astro.props;
     width: fit-content;
     text-decoration: none;
     display: block;
-    white-space: nowrap;
+    max-width: 100%;
     text-align: center;
   }
 
